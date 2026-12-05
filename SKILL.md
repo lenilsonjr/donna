@@ -80,6 +80,11 @@ Add `--json` before the verb for machine-readable output (same exit codes).
 - **Brazil (elections)**: Código Eleitoral `br/1965/lei/4737`; Lei das
   Eleições `br/1997/lei/9504` (doações: art. 23); Lei dos Partidos
   `br/1995/lei/9096` (all `@consolidated:pt-BR`, Planalto).
+- **Brazil (domestic violence)**: Lei Maria da Penha `br/2006/lei/11340`
+  (57 articles: 1–46 plus lettered ones, e.g. `#art-12-C`, `#art-24-A`;
+  `@consolidated:pt-BR`, Planalto). Art. 24-A still shows the superseded
+  "detenção" penalty line beside the current one: the page strikes it with
+  CSS, which the adapter does not strip.
 - **US federal**: Internal Revenue Code `us/1986/usc/26` (1,875 sections)
   and Title 15 Commerce and Trade `us/1926/usc/15` (2,434 sections — Sherman
   Act at `#sec-1`), 2023 editions via GovInfo (`@consolidated:en`); resolve
