@@ -1191,6 +1191,18 @@ WORKS = {
         "title": "Internal Revenue Code - 26 U.S.C. (2023 edition, GovInfo)",
         "aliases": "IRC,26 USC,INTERNAL REVENUE CODE,US TAX CODE",
     },
+    ("br", "1968", "lei", "5478"): {
+        "source": planalto_acquire,
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/l5478.htm",
+        "title": "Lei de Alimentos - Lei n.º 5.478/1968",
+        "aliases": "LEI DE ALIMENTOS,LEI 5478,LEI 5.478",
+    },
+    ("br", "1940", "dec-lei", "2848"): {
+        "source": planalto_acquire,
+        "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm",
+        "title": "Código Penal - Decreto-Lei n.º 2.848/1940",
+        "aliases": "CODIGO PENAL,CÓDIGO PENAL,CP,DECRETO-LEI 2848,DECRETO-LEI 2.848",
+    },
     ("br", "1965", "lei", "4737"): {
         "source": planalto_acquire,
         "url": "https://www.planalto.gov.br/ccivil_03/leis/l4737compilado.htm",

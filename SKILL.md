@@ -117,6 +117,13 @@ Add `--json` before the verb for machine-readable output (same exit codes).
   **Coverage is partial by design** - only the chapters listed in the
   registry; `status` shows `"coverage": "partial"` and the chapter list.
   Resolve accepts "6 Del. C. § 2708".
+- **Brazil (alimentos, penal)**: Lei de Alimentos `br/1968/lei/5478` (26
+  articles; 16–18 revoked) and Código Penal `br/1940/dec-lei/2848` (427
+  articles; `#art-359-M` also holds arts. 359-M-A and 359-M-B; revoked
+  arts. 187, 189, 191, 194 and 196 have no fragment of their own), both
+  `@consolidated:pt-BR`, Planalto. "Código Penal" / "CP" alone also names
+  the Portuguese code and resolves to whichever was ingested first: cite
+  "art. 121 do Decreto-Lei 2848/1940" or the id.
 - **Portugal (tax, personal)**: Código do IRS / CIRS `pt/1988/dec-lei/442-a`
   (`@consolidated:pt`, Portal das Finanças) - the personal-income side of
   the CIRC pair, incl. the individual CFC imputation rule.
