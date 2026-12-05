@@ -696,7 +696,11 @@ def planalto_acquire(cfg, version):
         raise DonnaError("this source serves @consolidated only")
     # planalto.gov.br resets connections from non-browser user agents
     raw = fetch(cfg["url"], ua=BROWSER_UA)
-    page = raw.decode("windows-1252", errors="replace")
+    # pages declare no charset: a byte-order mark decides (a few are saved
+    # as UTF-16), otherwise the site's windows-1252
+    enc = ("utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else
+           "utf-8-sig" if raw[:3] == b"\xef\xbb\xbf" else "windows-1252")
+    page = raw.decode(enc, errors="replace")
     counts = {"strike": len(re.findall(r"<strike", page, re.I))}
     page = re.sub(r"<strike.*?</strike>", "", page, flags=re.S | re.I)
     page = re.sub(r"<(?:script|style).*?</(?:script|style)>", "", page,
