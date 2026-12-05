@@ -686,7 +686,7 @@ def pgdl_acquire(cfg, version):
 
 # ---------------------------------------------------------------- Planalto adapter
 
-BR_PARSER = "donna-planalto/0.2.0"
+BR_PARSER = "donna-planalto/0.3.0"
 BR_EDITORIAL = re.compile(
     r"\(\s*(?:Redação dada|Incluíd[oa]|Acrescid[oa]|Renumerad[oa]|Vide|"
     r"Regulamento|Vigência|Produção de efeito)[^)]*\)", re.I)
@@ -708,13 +708,16 @@ def planalto_acquire(cfg, version):
     text = canonical(text)
     # cut the signature block after the last article
     sig = re.search(r"(?m)^Brasília,\s", text)
-    art_re = re.compile(r"(?m)^\s*Art\.?\s*(\d+)(?:º|o)?(?:-([A-Z]))?[\s.]")
+    # codes with 1 000+ articles write the thousands dot: "Art. 1.694."
+    art_re = re.compile(
+        r"(?m)^\s*Art\.?\s*(\d{1,3}\.\d{3}|\d+)(?:º|o)?(?:-([A-Z]))?[\s.]")
     heads = [m for m in art_re.finditer(text) if not sig or m.start() < sig.start()]
     if not heads:
         raise DonnaError("no articles found — page layout may have changed")
     # laws quote other laws' articles inline; keep the longest nondecreasing
     # chain of article numbers so out-of-place quoted headers fall out
-    keys = [(int(m.group(1)), ord(m.group(2)) if m.group(2) else 0) for m in heads]
+    keys = [(int(m.group(1).replace(".", "")), ord(m.group(2)) if m.group(2) else 0)
+            for m in heads]
     best_len, prev = [1] * len(keys), [-1] * len(keys)
     for i in range(len(keys)):
         for j in range(i):
@@ -730,7 +733,7 @@ def planalto_acquire(cfg, version):
     picked = [heads[i] for i in chain]
     fragments, seen = [], set()
     for i, m in enumerate(picked):
-        number = m.group(1) + (f"-{m.group(2)}" if m.group(2) else "")
+        number = m.group(1).replace(".", "") + (f"-{m.group(2)}" if m.group(2) else "")
         if number in seen:
             continue
         seen.add(number)
