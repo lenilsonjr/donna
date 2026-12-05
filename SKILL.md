@@ -77,6 +77,16 @@ Add `--json` before the verb for machine-readable output (same exit codes).
   `pt/2021/dec-lei/84`; Julgados de Paz `pt/2001/lei/78` (all
   `@consolidated:pt`, PGDL). Unqualified citations resolve to the latest
   dated expression when a work carries re-ingest history.
+- **Brazil (civil)**: Código Civil `br/2002/lei/10406` (2,083 articles:
+  1–2046 plus lettered ones such as `#art-1510-A`) and Código de Processo
+  Civil `br/2015/lei/13105` (1,073 articles), both `@consolidated:pt-BR`,
+  Planalto. Ids carry no thousands dot: "art. 1.694 do Código Civil"
+  resolves to `#art-1694`. "Código Civil" / "CC" / "CPC" alone also name
+  the Portuguese codes and resolve to whichever was ingested first: cite
+  "art. 1.694 da Lei 10.406/2002" or the id. The CPC page strikes some
+  superseded wording with CSS only, which the adapter does not strip:
+  `#art-153` holds the old caput alone, and arts. 63, 75, 944, 988, 1003,
+  1029, 1035, 1036, 1038, 1042 and 1043 show old text beside the current.
 - **Brazil (elections)**: Código Eleitoral `br/1965/lei/4737`; Lei das
   Eleições `br/1997/lei/9504` (doações: art. 23); Lei dos Partidos
   `br/1995/lei/9096` (all `@consolidated:pt-BR`, Planalto).

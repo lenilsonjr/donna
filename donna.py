@@ -1212,6 +1212,18 @@ WORKS = {
         "title": "Lei dos Partidos Políticos - Lei n.º 9.096/1995",
         "aliases": "LEI DOS PARTIDOS,LEI 9096,LEI 9.096",
     },
+    ("br", "2002", "lei", "10406"): {
+        "source": planalto_acquire,
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+        "title": "Código Civil - Lei n.º 10.406/2002",
+        "aliases": "CODIGO CIVIL,CÓDIGO CIVIL,CC,LEI 10406,LEI 10.406",
+    },
+    ("br", "2015", "lei", "13105"): {
+        "source": planalto_acquire,
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
+        "title": "Código de Processo Civil - Lei n.º 13.105/2015",
+        "aliases": "CODIGO DE PROCESSO CIVIL,CÓDIGO DE PROCESSO CIVIL,CPC,LEI 13105,LEI 13.105",
+    },
     ("pt", "2018", "lei", "33"): {
         "source": pgdl_acquire, "nid": "2918",
         "title": "Lei da Canábis para Fins Medicinais (Lei n.º 33/2018)",
