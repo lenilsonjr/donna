@@ -1207,6 +1207,12 @@ WORKS = {
         "title": "Lei das Eleições - Lei n.º 9.504/1997",
         "aliases": "LEI DAS ELEICOES,LEI DAS ELEIÇÕES,LEI 9504,LEI 9.504",
     },
+    ("br", "2006", "lei", "11340"): {
+        "source": planalto_acquire,
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11340.htm",
+        "title": "Lei Maria da Penha - Lei n.º 11.340/2006",
+        "aliases": "LEI MARIA DA PENHA,LEI 11340,LEI 11.340",
+    },
     ("br", "1995", "lei", "9096"): {
         "source": planalto_acquire,
         "url": "https://www.planalto.gov.br/ccivil_03/leis/l9096.htm",
