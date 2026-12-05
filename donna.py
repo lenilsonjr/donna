@@ -686,7 +686,7 @@ def pgdl_acquire(cfg, version):
 
 # ---------------------------------------------------------------- Planalto adapter
 
-BR_PARSER = "donna-planalto/0.2.0"
+BR_PARSER = "donna-planalto/0.3.0"
 BR_EDITORIAL = re.compile(
     r"\(\s*(?:Redação dada|Incluíd[oa]|Acrescid[oa]|Renumerad[oa]|Vide|"
     r"Regulamento|Vigência|Produção de efeito)[^)]*\)", re.I)
@@ -708,7 +708,8 @@ def planalto_acquire(cfg, version):
     text = canonical(text)
     # cut the signature block after the last article
     sig = re.search(r"(?m)^Brasília,\s", text)
-    art_re = re.compile(r"(?m)^\s*Art\.?\s*(\d+)(?:º|o)?(?:-([A-Z]))?[\s.]")
+    # the ordinal mark is typed º, o or, on some pages, the degree sign: "Art. 1°"
+    art_re = re.compile(r"(?m)^\s*Art\.?\s*(\d+)(?:º|o|°)?(?:-([A-Z]))?[\s.]")
     heads = [m for m in art_re.finditer(text) if not sig or m.start() < sig.start()]
     if not heads:
         raise DonnaError("no articles found — page layout may have changed")
