@@ -1198,6 +1198,13 @@ WORKS = {
         "title": "Código Eleitoral - Lei n.º 4.737/1965",
         "aliases": "CODIGO ELEITORAL,CÓDIGO ELEITORAL,LEI 4737,LEI 4.737",
     },
+    ("br", "1990", "lei", "8078"): {
+        "source": planalto_acquire,
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm",
+        "title": "Código de Defesa do Consumidor - Lei n.º 8.078/1990",
+        "aliases": "CDC,CODIGO DE DEFESA DO CONSUMIDOR,CÓDIGO DE DEFESA DO CONSUMIDOR,"
+                   "LEI 8078,LEI 8.078",
+    },
     ("br", "1997", "lei", "9504"): {
         "source": planalto_acquire,
         "url": "https://www.planalto.gov.br/ccivil_03/leis/l9504.htm",

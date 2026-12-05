@@ -120,6 +120,9 @@ Add `--json` before the verb for machine-readable output (same exit codes).
 - **Portugal (tax, personal)**: Código do IRS / CIRS `pt/1988/dec-lei/442-a`
   (`@consolidated:pt`, Portal das Finanças) - the personal-income side of
   the CIRC pair, incl. the individual CFC imputation rule.
+- **Brazil (consumer)**: Código de Defesa do Consumidor `br/1990/lei/8078`
+  (CDC, 130 articles: 1–119 plus 42-A, 54-A to 54-G, 104-A to 104-C;
+  `@consolidated:pt-BR`, Planalto). Resolve accepts "art. 42 do CDC".
 
 No case law anywhere, by explicit scope decision. `versions <work>` confirms
 what is present. If a Work is missing, say so rather than ingesting on your
