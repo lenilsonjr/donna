@@ -1585,10 +1585,11 @@ def q_resolve(con, citation):
             expr = _default_expression(con, row[0])
             return {"id": _fragment_id(con, expr, m.group(2))}
     m = re.search(r"(?:^|\b)(?:s\.?|section|art\.?|article|artigo)\s*"
-                  r"(\d+[A-Z]*)(?:\.?º)?(?:\s*-\s*([A-Za-z]))?"
+                  r"(\d{1,3}\.\d{3}|\d+[A-Z]*)(?:\.?º)?(?:\s*-\s*([A-Za-z]))?"
                   r"\s+(?:of\s+(?:the\s+)?|d[oa]\s+)?(.+)", c, re.IGNORECASE)
     if m:
-        sec = m.group(1) + (f"-{m.group(2).upper()}" if m.group(2) else "")
+        # "art. 1.694 do Código Civil": fragment numbers carry no thousands dot
+        sec = m.group(1).replace(".", "") + (f"-{m.group(2).upper()}" if m.group(2) else "")
         name = m.group(3).strip()
     else:
         sec, name = None, c

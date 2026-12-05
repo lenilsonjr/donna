@@ -1,6 +1,7 @@
-"""Planalto adapter: codes with 1 000+ articles print the thousands dot in
-the article heading ("Art. 1.694."). No network: fetch is patched with an
-HTML fixture shaped like the real pages (windows-1252, no charset)."""
+"""Brazilian codes with 1 000+ articles print the thousands dot in the
+article number ("Art. 1.694."): Planalto adapter and resolve. No network:
+fetch is patched with an HTML fixture shaped like the real pages
+(windows-1252, no charset)."""
 import json
 import os
 import sys
@@ -56,6 +57,14 @@ class TestPlanaltoThousandsDot(DonnaCase):
         bad = donna.q_quote(self.con, fid, "As obrigações dos sócios começam")
         self.assertTrue(ok["verified"])
         self.assertFalse(bad["verified"])
+
+    def test_dotted_citation_resolves_to_dotless_id(self):
+        for c, frag in (("art. 1.000 do Código Fixture", "#art-1000"),
+                        ("Art. 1.000-A do Código Fixture", "#art-1000-A"),
+                        ("artigo 1.001 CFX", "#art-1001"),
+                        ("art. 1000 do Código Fixture", "#art-1000"),
+                        ("art. 999 CFX", "#art-999")):
+            self.assertEqual(donna.q_resolve(self.con, c)["id"], EXPR + frag, c)
 
 if __name__ == "__main__":
     unittest.main()
