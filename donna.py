@@ -712,9 +712,10 @@ def planalto_acquire(cfg, version):
     text = canonical(text)
     # cut the signature block after the last article
     sig = re.search(r"(?m)^Brasília,\s", text)
-    # codes with 1 000+ articles write the thousands dot: "Art. 1.694."
+    # codes with 1 000+ articles write the thousands dot ("Art. 1.694."); the
+    # ordinal mark is typed º, o or, on some pages, the degree sign ("Art. 1°")
     art_re = re.compile(
-        r"(?m)^\s*Art\.?\s*(\d{1,3}\.\d{3}|\d+)(?:º|o)?(?:-([A-Z]))?[\s.]")
+        r"(?m)^\s*Art\.?\s*(\d{1,3}\.\d{3}|\d+)(?:º|o|°)?(?:-([A-Z]))?[\s.]")
     heads = [m for m in art_re.finditer(text) if not sig or m.start() < sig.start()]
     if not heads:
         raise DonnaError("no articles found — page layout may have changed")
@@ -1203,6 +1204,13 @@ WORKS = {
         "url": "https://www.planalto.gov.br/ccivil_03/leis/l4737compilado.htm",
         "title": "Código Eleitoral - Lei n.º 4.737/1965",
         "aliases": "CODIGO ELEITORAL,CÓDIGO ELEITORAL,LEI 4737,LEI 4.737",
+    },
+    ("br", "1990", "lei", "8078"): {
+        "source": planalto_acquire,
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm",
+        "title": "Código de Defesa do Consumidor - Lei n.º 8.078/1990",
+        "aliases": "CDC,CODIGO DE DEFESA DO CONSUMIDOR,CÓDIGO DE DEFESA DO CONSUMIDOR,"
+                   "LEI 8078,LEI 8.078",
     },
     ("br", "1997", "lei", "9504"): {
         "source": planalto_acquire,
